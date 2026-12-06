@@ -13,8 +13,8 @@ namespace DataAcess
         public static int AddNewOrderItem(int OrderID, int ItemID, int Quantity, decimal UnitPrice)
         {
             int OrderItemID = -1;
-            string query = "Insert Into OrderItems (OrderID,ItemID,Quantity,UnitPrice" +
-                "Valus(@OrderID,@ItemID,@Quantity,@UnitPrice;" +
+            string query = "Insert Into OrderItems (OrderID,ItemID,Quantity,UnitPrice)" +
+                "values(@OrderID,@ItemID,@Quantity,@UnitPrice);" +
                 "SELECT SCOPE_IDENTITY();";
             using (SqlConnection connection = new SqlConnection(clsDataSettings.ConnactionString))
             {
@@ -205,6 +205,46 @@ namespace DataAcess
                     catch (Exception ex) { }
                     return dt;
                 }
+            }
+        }
+        public static bool DeleteOrderItem(int OrderItemID)
+        {
+            int RowAfficted = -1;
+            string query = "Delete From OrderItems where OrderItemID=@OrderItemID";
+            using (SqlConnection connection = new SqlConnection(clsDataSettings.ConnactionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@OrderItemID", OrderItemID);
+                    try
+                    {
+                        connection.Open();
+                        RowAfficted = command.ExecuteNonQuery();
+                    }
+                    catch (Exception ex) { }
+                }
+                return RowAfficted > 0;
+            }
+        }
+        public static bool DeleteOrderItemByOrderID(int OrderID)
+        {
+            bool IsDeleted = false; 
+     
+            string query = "Delete From OrderItems where OrderID=@OrderID";
+            using (SqlConnection connection = new SqlConnection(clsDataSettings.ConnactionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@OrderID", OrderID);
+                    try
+                    {
+                        connection.Open();
+                        command.ExecuteNonQuery();
+                        IsDeleted = true;
+                    }
+                    catch (Exception ex) {IsDeleted = false; }
+                }
+                return IsDeleted; 
             }
         }
     }

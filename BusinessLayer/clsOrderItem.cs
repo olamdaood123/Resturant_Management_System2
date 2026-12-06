@@ -108,7 +108,14 @@ namespace BusinessLayer
             return clsOrderItemData.GetAllOrderItemByOrderID( OrderID);
         }
 
-
+        public static bool DeleteOrderItem(int OrderItemID)
+        {
+            return clsOrderItemData.DeleteOrderItem(OrderItemID);
+        }
+        public static bool DeleteOrderItemByOrderID(int OrderID)
+        {
+            return clsOrderItemData.DeleteOrderItemByOrderID(OrderID);
+        }
     }
 }
 

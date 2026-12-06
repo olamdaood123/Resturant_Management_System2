@@ -38,7 +38,7 @@ namespace DataAcess
         public static DataTable GetAllCustomer( )
         {
             string query = "Select Customers.CustomerID,CONCAT(People.FirstName,' ',People.MidName,' ',People.LastName)" +
-                "As FullName from  Customers inner join People on Customers.PersonID=People.PersonID";
+                " As FullName from  Customers inner join People on Customers.PersonID=People.PersonID";
             DataTable dt = new DataTable();
             using (SqlConnection connection = new SqlConnection(clsDataSettings.ConnactionString))
             {
@@ -47,6 +47,9 @@ namespace DataAcess
               
                     try
                     {
+                       
+                        dt.Columns.Add("CustomerID", typeof(int));
+                        dt.Columns.Add("FullName", typeof(String));
                         connection.Open();
                         SqlDataReader reader = command.ExecuteReader();
                         if (reader.HasRows)

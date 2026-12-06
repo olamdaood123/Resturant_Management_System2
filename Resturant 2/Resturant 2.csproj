@@ -120,6 +120,7 @@
     <Compile Include="Dashboard\frmMain.Designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="GlopalClasses\clsGlobal.cs" />
     <Compile Include="GlopalClasses\clsUtil.cs" />
     <Compile Include="GlopalClasses\clsValedate.cs" />
     <Compile Include="People\Controls\clsPersonSelectedEventArgs.cs" />

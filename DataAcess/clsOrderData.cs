@@ -61,7 +61,7 @@ namespace DataAcess
         public static int AddNewOrder(int UserID,int? CustomerID,byte OrderStatus,DateTime OrderDate,decimal TotalAmount)
         {
             string query = "Insert Into Orders (UserID,CustomerID,OrderStatus,OrderDate,TotalAmount)" +
-                "values(@UserID,@CustomerID,@OrderStatus,@OrderDate,@TotalAmount;" + 
+                "values(@UserID,@CustomerID,@OrderStatus,@OrderDate,@TotalAmount);" + 
                     "SELECT SCOPE_IDENTITY();";
             int OrderID = -1;
             using (SqlConnection connection = new SqlConnection(clsDataSettings.ConnactionString))
