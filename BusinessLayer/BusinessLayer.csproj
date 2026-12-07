@@ -62,12 +62,20 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="clsAppSettings.cs" />
     <Compile Include="clsCustomer.cs" />
+    <Compile Include="clsDeleveryOrderCalculate.cs" />
+    <Compile Include="clsDescount.cs" />
     <Compile Include="clsMenuCategory.cs" />
     <Compile Include="clsMenuItem.cs" />
+    <Compile Include="clsOrderCalculateBase.cs" />
     <Compile Include="clsOrderItem.cs" />
     <Compile Include="clsOrders.cs" />
+    <Compile Include="clsOrderType.cs" />
     <Compile Include="clsPerson.cs" />
+    <Compile Include="clsTableOrderCalculate.cs" />
+    <Compile Include="clsTakeAwayOrderCalculate.cs" />
+    <Compile Include="clsTaxes.cs" />
     <Compile Include="clsUser.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

@@ -11,6 +11,8 @@ namespace BusinessLayer
     public class clsOrders
     {
         public int OrderID { get; set; }
+        public int UserID { get; set; }
+        public int? CustomerID { get; set; }
         public enum enOrderStatus : byte
         {
             None = 0, New = 1, Preparing = 2, Ready = 3
@@ -18,8 +20,9 @@ namespace BusinessLayer
         public enOrderStatus OrderStatus { get; set; } = enOrderStatus.New;
         public DateTime OrderDate { get; set; }
         public decimal TotalAmount { get; set; }
-        public int UserID { get; set; }
-        public int? CustomerID { get; set; }
+        public int OrderTypeID { get; set; }
+
+
 
         public enum enMode
         {
@@ -59,12 +62,12 @@ namespace BusinessLayer
         }
         private bool _AddNewOrder()
         {
-            this.OrderID = clsOrderData.AddNewOrder(this.UserID, this.CustomerID, (byte)this.OrderStatus, this.OrderDate, this.TotalAmount);
+            this.OrderID = clsOrderData.AddNewOrder(this.UserID, this.CustomerID, (byte)this.OrderStatus, this.OrderDate, this.TotalAmount, this.OrderTypeID);
             return this.OrderID != -1;
         }
         private bool _UpdateOrder()
         {
-            return clsOrderData.UpdateOrder(this.OrderID, this.UserID, this.CustomerID, (byte)this.OrderStatus, this.OrderDate, this.TotalAmount);
+            return clsOrderData.UpdateOrder(this.OrderID, this.UserID, this.CustomerID, (byte)this.OrderStatus, this.OrderDate, this.TotalAmount, this.OrderTypeID);
         }
         public bool Save()
         {
@@ -90,12 +93,12 @@ namespace BusinessLayer
         public static clsOrders Find(int OrderID)
         {
 
-            int UserID = -1;
+            int UserID = -1, OrderTypeID=-1;
             byte OrderStatus = 0;
             int? CustomerID = null;
             decimal TotalAmount = 0;
             DateTime OrderDate = DateTime.Now;
-            bool IsFound = clsOrderData.GetOrderInfoByID(OrderID, ref UserID, ref CustomerID, ref OrderDate, ref TotalAmount, ref OrderStatus);
+            bool IsFound = clsOrderData.GetOrderInfoByID(OrderID, ref UserID, ref CustomerID, ref OrderDate, ref TotalAmount, ref OrderStatus,ref OrderTypeID);
             if (IsFound)
 
                 return new clsOrders(OrderID, (enOrderStatus)OrderStatus, OrderDate, TotalAmount, UserID, CustomerID);

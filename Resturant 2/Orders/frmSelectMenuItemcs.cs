@@ -1,4 +1,5 @@
 ﻿using BusinessLayer;
+using DataAcess;
 using Resturant_2.Dashboard.BuildView.Orders.Controls;
 using Resturant_2.Dashboard.Classes;
 using Resturant_2.GlopalClasses;
@@ -41,8 +42,17 @@ namespace Resturant_2.Dashboard.BuildView.Orders
             
         
         }
+        private void _FillOrderTypesInComBox()
+        {
+            DataTable dtOrderType= clsOrderType.GetAllOrderType();
+          
+            cmbOrderType.DataSource = dtOrderType;
+            cmbOrderType.DisplayMember = "OrderTypeName";
+            cmbOrderType.ValueMember = "OrderTypeID";
+        }
         private void _ResetDefoltValus()//دالة لإعادة تعيين القيم الافتراضية للنموذج
         {
+            _FillOrderTypesInComBox();
             _FillAllCustomerInComBox();
             if (Mode == enMode.AddNew)
             {
@@ -50,7 +60,8 @@ namespace Resturant_2.Dashboard.BuildView.Orders
             }
                 cmbOrderStatus.DataSource = Enum.GetValues(typeof(clsOrders.enOrderStatus));
                 cmbOrderStatus.SelectedItem = clsOrders.enOrderStatus.New;
-                cmbCustomerName.SelectedIndex = 0;
+                cmbOrderType.SelectedIndex = 0;
+            cmbCustomerName.SelectedIndex = 0;
                 lblOrderID.Text = "###";
                 dtpOrderDate.Value=DateTime.Now;
                 lblUserName.Text = clsGlobal.CurrentUser.UserName;
@@ -60,6 +71,7 @@ namespace Resturant_2.Dashboard.BuildView.Orders
         private void _LoadData()//دالة لتحميل بيانات الطلب الحالي في النموذج
         {
             _FillAllCustomerInComBox();
+            _FillOrderTypesInComBox();
             _order=clsOrders.Find(_OrderID);
             if (_order==null)
             {
@@ -78,6 +90,7 @@ namespace Resturant_2.Dashboard.BuildView.Orders
             {
                 cmbCustomerName.SelectedIndex = 0;
             }
+            cmbOrderType.SelectedIndex = 0;
             lblOrderID.Text = _order.OrderID.ToString();
             dtpOrderDate.Value = _order.OrderDate;
             lblUserName.Text = _order.UserID.ToString();

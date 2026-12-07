@@ -58,10 +58,10 @@ namespace DataAcess
             }
 
         }
-        public static int AddNewOrder(int UserID,int? CustomerID,byte OrderStatus,DateTime OrderDate,decimal TotalAmount)
+        public static int AddNewOrder(int UserID,int? CustomerID,byte OrderStatus,DateTime OrderDate,decimal TotalAmount,int OrderTypeID)
         {
-            string query = "Insert Into Orders (UserID,CustomerID,OrderStatus,OrderDate,TotalAmount)" +
-                "values(@UserID,@CustomerID,@OrderStatus,@OrderDate,@TotalAmount);" + 
+            string query = "Insert Into Orders (UserID,CustomerID,OrderStatus,OrderDate,TotalAmount,OrderTypeID)" +
+                "values(@UserID,@CustomerID,@OrderStatus,@OrderDate,@TotalAmount,@OrderTypeID);" + 
                     "SELECT SCOPE_IDENTITY();";
             int OrderID = -1;
             using (SqlConnection connection = new SqlConnection(clsDataSettings.ConnactionString))
@@ -73,6 +73,7 @@ namespace DataAcess
                     command.Parameters.AddWithValue("@OrderStatus", OrderStatus);
                     command.Parameters.AddWithValue("@OrderDate", OrderDate);
                     command.Parameters.AddWithValue("@TotalAmount", TotalAmount);
+                    command.Parameters.AddWithValue("@OrderTypeID", OrderTypeID);
                     try
                     {
                         connection.Open();
@@ -88,7 +89,7 @@ namespace DataAcess
             }
 
         }
-        public static bool UpdateOrder(int OrderID, int UserID, int? CustomerID, byte OrderStatus, DateTime OrderDate, decimal TotalAmount)
+        public static bool UpdateOrder(int OrderID, int UserID, int? CustomerID, byte OrderStatus, DateTime OrderDate, decimal TotalAmount,int OrderTypeID)
         {
             int RowAfficted = -1;
             string query = @"Update Orders
@@ -96,7 +97,8 @@ namespace DataAcess
             CustomerID=@CustomerID,
             OrderStatus=@OrderStatus,
             OrderDate=@OrderDate,
-            TotalAmount=@TotalAmount
+            TotalAmount=@TotalAmount'
+            OrderTypeID=@OrderTypeID
              where OrderID=@OrderID";
             using (SqlConnection connection = new SqlConnection(clsDataSettings.ConnactionString))
             {
@@ -108,6 +110,7 @@ namespace DataAcess
                     command.Parameters.AddWithValue("@OrderStatus", OrderStatus);
                     command.Parameters.AddWithValue("@OrderDate", OrderDate);
                     command.Parameters.AddWithValue("@TotalAmount", TotalAmount);
+                    command.Parameters.AddWithValue("@OrderTypeID", OrderTypeID);
                     try
                     {
                         connection.Open();
@@ -120,7 +123,7 @@ namespace DataAcess
             }
         }
             
-          public static bool GetOrderInfoByID(int OrderID,ref int UserID,ref int? CustomerID,ref DateTime OrderDate,ref decimal TotalAmount,ref byte OrderStatus)
+          public static bool GetOrderInfoByID(int OrderID,ref int UserID,ref int? CustomerID,ref DateTime OrderDate,ref decimal TotalAmount,ref byte OrderStatus,ref int OrderTypeID)
         {
             bool IsFound=false;
             string query = "Select * From Orders Where OrderID =@OrderID";
@@ -141,6 +144,7 @@ namespace DataAcess
                             CustomerID = (reader["CustomerID"] !=DBNull.Value) ? (int?)reader["CustomerID"]:null;
                              OrderDate =(DateTime) reader["OrderDate"];
                             TotalAmount = (decimal)reader["TotalAmount"];
+                            OrderTypeID=(int)reader["OrderTypeID"]; 
                         }
                         reader.Close();
                     }

@@ -52,6 +52,8 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.lblOrderID = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.cmbOrderType = new System.Windows.Forms.ComboBox();
             this.pnlCategories.SuspendLayout();
             this.pnlOrderItem.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -180,6 +182,8 @@
             // gbOrderInfo
             // 
             this.gbOrderInfo.BackColor = System.Drawing.Color.Cornsilk;
+            this.gbOrderInfo.Controls.Add(this.cmbOrderType);
+            this.gbOrderInfo.Controls.Add(this.label2);
             this.gbOrderInfo.Controls.Add(this.lblTotalPrice);
             this.gbOrderInfo.Controls.Add(this.label8);
             this.gbOrderInfo.Controls.Add(this.lblUserName);
@@ -197,7 +201,7 @@
             this.gbOrderInfo.Location = new System.Drawing.Point(3, 3);
             this.gbOrderInfo.Name = "gbOrderInfo";
             this.gbOrderInfo.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.gbOrderInfo.Size = new System.Drawing.Size(259, 284);
+            this.gbOrderInfo.Size = new System.Drawing.Size(259, 372);
             this.gbOrderInfo.TabIndex = 6;
             this.gbOrderInfo.TabStop = false;
             this.gbOrderInfo.Text = "معلومات الطلب";
@@ -207,7 +211,7 @@
             this.lblTotalPrice.AutoSize = true;
             this.lblTotalPrice.Font = new System.Drawing.Font("Yu Gothic", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalPrice.ForeColor = System.Drawing.Color.YellowGreen;
-            this.lblTotalPrice.Location = new System.Drawing.Point(6, 245);
+            this.lblTotalPrice.Location = new System.Drawing.Point(6, 339);
             this.lblTotalPrice.Name = "lblTotalPrice";
             this.lblTotalPrice.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.lblTotalPrice.Size = new System.Drawing.Size(59, 30);
@@ -219,7 +223,7 @@
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.ForeColor = System.Drawing.Color.Gold;
-            this.label8.Location = new System.Drawing.Point(157, 245);
+            this.label8.Location = new System.Drawing.Point(136, 346);
             this.label8.Name = "label8";
             this.label8.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.label8.Size = new System.Drawing.Size(118, 23);
@@ -350,6 +354,28 @@
             this.lblOrderID.TabIndex = 4;
             this.lblOrderID.Text = "[###]";
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.Gold;
+            this.label2.Location = new System.Drawing.Point(186, 251);
+            this.label2.Name = "label2";
+            this.label2.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.label2.Size = new System.Drawing.Size(61, 17);
+            this.label2.TabIndex = 8;
+            this.label2.Text = "نوع الطلب";
+            // 
+            // cmbOrderType
+            // 
+            this.cmbOrderType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbOrderType.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbOrderType.FormattingEnabled = true;
+            this.cmbOrderType.Location = new System.Drawing.Point(11, 251);
+            this.cmbOrderType.Name = "cmbOrderType";
+            this.cmbOrderType.Size = new System.Drawing.Size(121, 25);
+            this.cmbOrderType.TabIndex = 15;
+            // 
             // frmSelectMenuItemcs
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
@@ -403,5 +429,7 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label lblOrderID;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.ComboBox cmbOrderType;
     }
 }

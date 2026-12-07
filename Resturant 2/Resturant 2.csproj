@@ -66,35 +66,35 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Dashboard\BuildView\Controls\ctrlDashboardView.cs">
+    <Compile Include="Dashboard\Controls\ctrlDashboardView.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Dashboard\BuildView\Controls\ctrlDashboardView.Designer.cs">
+    <Compile Include="Dashboard\Controls\ctrlDashboardView.Designer.cs">
       <DependentUpon>ctrlDashboardView.cs</DependentUpon>
     </Compile>
-    <Compile Include="Dashboard\BuildView\Orders\ActiveOrder\frmActiveOrderScreen.cs">
+    <Compile Include="Orders\frmActiveOrderScreen.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Dashboard\BuildView\Orders\ActiveOrder\frmActiveOrder.Designer.cs">
+    <Compile Include="Orders\frmActiveOrder.Designer.cs">
       <DependentUpon>frmActiveOrderScreen.cs</DependentUpon>
     </Compile>
-    <Compile Include="Dashboard\BuildView\Orders\clsSelectMenuItemEventArg.cs" />
-    <Compile Include="Dashboard\BuildView\Orders\Controls\ctrlMenuItemCard.cs">
+    <Compile Include="Orders\clsSelectMenuItemEventArg.cs" />
+    <Compile Include="Orders\Controls\ctrlMenuItemCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Dashboard\BuildView\Orders\Controls\ctrlMenuItemCard.Designer.cs">
+    <Compile Include="Orders\Controls\ctrlMenuItemCard.Designer.cs">
       <DependentUpon>ctrlMenuItemCard.cs</DependentUpon>
     </Compile>
-    <Compile Include="Dashboard\BuildView\Orders\Controls\ctrlSelectOrderItem.cs">
+    <Compile Include="Orders\Controls\ctrlSelectOrderItem.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Dashboard\BuildView\Orders\Controls\ctrlSelectOrderItem.Designer.cs">
+    <Compile Include="Orders\Controls\ctrlSelectOrderItem.Designer.cs">
       <DependentUpon>ctrlSelectOrderItem.cs</DependentUpon>
     </Compile>
-    <Compile Include="Dashboard\BuildView\Orders\frmSelectMenuItemcs.cs">
+    <Compile Include="Orders\frmSelectMenuItemcs.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Dashboard\BuildView\Orders\frmSelectMenuItemcs.Designer.cs">
+    <Compile Include="Orders\frmSelectMenuItemcs.Designer.cs">
       <DependentUpon>frmSelectMenuItemcs.cs</DependentUpon>
     </Compile>
     <Compile Include="Dashboard\Classes\clsAppData.cs" />
@@ -114,15 +114,15 @@
     <Compile Include="Dashboard\Controls\ctrlStatCard.Designer.cs">
       <DependentUpon>ctrlStatCard.cs</DependentUpon>
     </Compile>
-    <Compile Include="Dashboard\frmMain.cs">
+    <Compile Include="frmMain.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Dashboard\frmMain.Designer.cs">
+    <Compile Include="frmMain.Designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
     </Compile>
-    <Compile Include="GlopalClasses\clsGlobal.cs" />
-    <Compile Include="GlopalClasses\clsUtil.cs" />
-    <Compile Include="GlopalClasses\clsValedate.cs" />
+    <Compile Include="GlobalClasses\clsGlobal.cs" />
+    <Compile Include="GlobalClasses\clsUtil.cs" />
+    <Compile Include="GlobalClasses\clsValedate.cs" />
     <Compile Include="People\Controls\clsPersonSelectedEventArgs.cs" />
     <Compile Include="People\Controls\ctrlPersonCard.cs">
       <SubType>UserControl</SubType>
@@ -150,19 +150,19 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Dashboard\BuildView\Controls\ctrlDashboardView.resx">
+    <EmbeddedResource Include="Dashboard\Controls\ctrlDashboardView.resx">
       <DependentUpon>ctrlDashboardView.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Dashboard\BuildView\Orders\ActiveOrder\frmActiveOrderScreen.resx">
+    <EmbeddedResource Include="Orders\frmActiveOrderScreen.resx">
       <DependentUpon>frmActiveOrderScreen.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Dashboard\BuildView\Orders\Controls\ctrlMenuItemCard.resx">
+    <EmbeddedResource Include="Orders\Controls\ctrlMenuItemCard.resx">
       <DependentUpon>ctrlMenuItemCard.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Dashboard\BuildView\Orders\Controls\ctrlSelectOrderItem.resx">
+    <EmbeddedResource Include="Orders\Controls\ctrlSelectOrderItem.resx">
       <DependentUpon>ctrlSelectOrderItem.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Dashboard\BuildView\Orders\frmSelectMenuItemcs.resx">
+    <EmbeddedResource Include="Orders\frmSelectMenuItemcs.resx">
       <DependentUpon>frmSelectMenuItemcs.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Dashboard\Controls\ctrlSidbarItem.resx">
@@ -171,7 +171,7 @@
     <EmbeddedResource Include="Dashboard\Controls\ctrlStatCard.resx">
       <DependentUpon>ctrlStatCard.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Dashboard\frmMain.resx">
+    <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\Controls\ctrlPersonCard.resx">

@@ -34,10 +34,10 @@
             this.cmbFilterBy = new System.Windows.Forms.ComboBox();
             this.txtFilterBy = new System.Windows.Forms.TextBox();
             this.dgvManageActiveOrders = new System.Windows.Forms.DataGridView();
-            this.label3 = new System.Windows.Forms.Label();
-            this.lblRecordsCount = new System.Windows.Forms.Label();
             this.cmsActiveOrders = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.showDetaintsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.label3 = new System.Windows.Forms.Label();
+            this.lblRecordsCount = new System.Windows.Forms.Label();
             this.btnAddNew = new System.Windows.Forms.Button();
             this.ppActiveOrder = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvManageActiveOrders)).BeginInit();
@@ -76,8 +76,8 @@
             this.cmbFilterBy.FormattingEnabled = true;
             this.cmbFilterBy.Items.AddRange(new object[] {
             "None",
-            "OrderID",
-            "UserID",
+            "Order ID",
+            "User ID",
             "Order Status",
             "Order Date",
             "Customer ID"});
@@ -85,6 +85,7 @@
             this.cmbFilterBy.Name = "cmbFilterBy";
             this.cmbFilterBy.Size = new System.Drawing.Size(321, 33);
             this.cmbFilterBy.TabIndex = 6;
+            this.cmbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cmbFilterBy_SelectedIndexChanged);
             // 
             // txtFilterBy
             // 
@@ -95,6 +96,7 @@
             this.txtFilterBy.Size = new System.Drawing.Size(300, 34);
             this.txtFilterBy.TabIndex = 7;
             this.txtFilterBy.Visible = false;
+            this.txtFilterBy.TextChanged += new System.EventHandler(this.txtFilterBy_TextChanged);
             // 
             // dgvManageActiveOrders
             // 
@@ -110,6 +112,24 @@
             this.dgvManageActiveOrders.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvManageActiveOrders.Size = new System.Drawing.Size(1134, 264);
             this.dgvManageActiveOrders.TabIndex = 8;
+            // 
+            // cmsActiveOrders
+            // 
+            this.cmsActiveOrders.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.cmsActiveOrders.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.showDetaintsToolStripMenuItem});
+            this.cmsActiveOrders.Name = "cmsActiveOrders";
+            this.cmsActiveOrders.Size = new System.Drawing.Size(122, 42);
+            // 
+            // showDetaintsToolStripMenuItem
+            // 
+            this.showDetaintsToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.showDetaintsToolStripMenuItem.Image = global::Resturant_2.Properties.Resources.edit_32;
+            this.showDetaintsToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.showDetaintsToolStripMenuItem.Name = "showDetaintsToolStripMenuItem";
+            this.showDetaintsToolStripMenuItem.Size = new System.Drawing.Size(121, 38);
+            this.showDetaintsToolStripMenuItem.Text = "Edit";
+            this.showDetaintsToolStripMenuItem.Click += new System.EventHandler(this.showDetaintsToolStripMenuItem_Click);
             // 
             // label3
             // 
@@ -132,24 +152,6 @@
             this.lblRecordsCount.Size = new System.Drawing.Size(96, 25);
             this.lblRecordsCount.TabIndex = 10;
             this.lblRecordsCount.Text = "#######";
-            // 
-            // cmsActiveOrders
-            // 
-            this.cmsActiveOrders.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.cmsActiveOrders.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.showDetaintsToolStripMenuItem});
-            this.cmsActiveOrders.Name = "cmsActiveOrders";
-            this.cmsActiveOrders.Size = new System.Drawing.Size(122, 42);
-            // 
-            // showDetaintsToolStripMenuItem
-            // 
-            this.showDetaintsToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.showDetaintsToolStripMenuItem.Image = global::Resturant_2.Properties.Resources.edit_32;
-            this.showDetaintsToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.showDetaintsToolStripMenuItem.Name = "showDetaintsToolStripMenuItem";
-            this.showDetaintsToolStripMenuItem.Size = new System.Drawing.Size(226, 38);
-            this.showDetaintsToolStripMenuItem.Text = "Edit";
-            this.showDetaintsToolStripMenuItem.Click += new System.EventHandler(this.showDetaintsToolStripMenuItem_Click);
             // 
             // btnAddNew
             // 
